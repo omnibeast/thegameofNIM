@@ -8,6 +8,13 @@
 //      is less than 1, greater than 3, or if their move is greater than the number
 //      of available stones, then return false. Else return true.
 
+bool isValidMove(int userMove, int stones) {
+    if (userMove < 1 || userMove > 3 || userMove > stones) {
+        return false;
+    }
+    return true;
+}
+
 //TODO: Create a function named getUserMove(). It needs to have a int return type and
 //      it needs to take one parameter: int stones.
 //      The purpose of the function is to get the users move. You will need to
@@ -17,6 +24,18 @@
 //         then have them input their answer
 //      3) if the move is valid, return the user's move. Else print "Invalid amount."
 //         (hint: use the isValidMove function to test if the move is valid)
+int getUserMove(int stones) {
+    int userMove;
+    while (true) {
+        std::cout << "How many stones would you like to take (1-3)? ";
+        std::cin >> userMove;
+        if (isValidMove(userMove, stones)) {
+            return userMove;
+        } else {
+            std::cout << "Invalid amount." << std::endl;
+        }
+    }
+}
 
 //TODO: Create a function named computerMove() that has a return type of int. It needs
 //      to take one parameter: int stones.
@@ -25,14 +44,36 @@
 //      If the number of stones = 1 or 2 then return 1. If stones = 3 then return 2.
 //      If stones = 4 then return 3. Else return a random number between 1 and 3.
 
+int computerMove(int stones) {
+    if (stones == 1 || stones == 2) {
+        return 1;
+    } else if (stones == 3) {
+        return 2;
+    } else if (stones == 4) {
+        return 3;
+    } else {
+        return rand() % 3 + 1; 
+    }
+}
+
 //TODO: Create a function of type bool named checkWin(). It will take one parameter: int stones
 //      This one should be very simple, if there are no stones left then return true else 
 //      return false.
 
+bool checkWin(int stones) {
+	if (stones == 0) {
+        return true;
+    }
+    return false;
+}
+
 int main() {
+    srand(time(0));
+
     //TODO: Start the stone count at 16 and tell the user how many stones are in the 
     //      pile
-
+    int stones = 16;
+    std::cout << "stones remaning: " << stones << std::endl;
     //TODO: Create a loop that will only break when the game is over.
     //      Within the loop, have the user take their move then subtract
     //      the result of the user's move with the total number of stones.
@@ -44,6 +85,24 @@ int main() {
     //      from the total number of stones.
 
     //TODO: Print the total number of stones and then check the win condition
-
+    while (true) {
+		// User's turn
+        int userMove = getUserMove(stones);
+        stones -= userMove;
+        std::cout << "Stone remaining: " << stones << std::endl;
+        if (checkWin(stones)) {
+            std::cout << "You win!" << std::endl;
+            break;
+        }
+		// Computer's turn
+		int compMove = computerMove(stones);
+		std::cout << "Computer takes: " << compMove << std::endl;
+        stones -= compMove;
+        std::cout << "Stone remaining: " << stones << std::endl;
+        if (checkWin(stones)) {
+            std::cout << "Computer wins!" << std::endl;
+            break;
+		}
+    }
     return 0;
 }
